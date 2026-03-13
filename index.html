@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZiaTogel · Syair Shio · BBFS · Bebas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* BACKGROUND GAMBAR */
+body{
+
+font-family:'Inter',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:16px;
+
+background-image:url("https://i.imgur.com/rkBkvl6.jpeg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+position:relative;
+
+}
+
+/* overlay biar teks tetap jelas - Diubah ke gelap kebiruan */
+
+body::before{
+
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,5,20,0.88);
+z-index:-1;
+
+}
+
+/* ROOT WARNA - Diubah ke tema Biru & Emas */
+
+:root{
+--zt-red:#2563eb;       /* Diubah ke Royal Blue */
+--zt-darkred:#1e3a8a;   /* Diubah ke Dark Blue */
+--zt-gold:#fbbf24;      /* Emas lebih terang */
+--zt-oldgold:#d97706;   /* Old Gold */
+--zt-black:#020617;     /* Hitam kebiruan */
+--zt-soft:#f5e6d3;
+--zt-glow:rgba(37,99,235,0.7); /* Glow Biru */
+}
+
+.master-card{
+max-width:860px;
+width:100%;
+background:linear-gradient(165deg,#0f172a 0%,#1e293b 100%); /* Dark Slate Blue */
+border:3px solid var(--zt-gold);
+border-radius:32px 32px 28px 28px;
+
+box-shadow:
+0 20px 40px rgba(0,0,0,0.8),
+0 0 0 2px rgba(251,191,36,0.2) inset,
+0 0 30px #1d4ed855; /* Blue Glow */
+
+padding:24px;
+position:relative;
+
+}
+
+.master-card::before{
+
+content:"";
+position:absolute;
+top:8px;
+left:8px;
+right:8px;
+bottom:8px;
+border:1px solid var(--zt-oldgold);
+border-radius:24px;
+pointer-events:none;
+opacity:0.45;
+
+}
+
+/* HEADER */
+
+.zia-header{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-bottom:24px;
+}
+
+.zia-logo{
+
+background:linear-gradient(145deg,#1e293b,#0f172a);
+padding:16px 38px;
+border-radius:60px;
+border:2px solid var(--zt-gold);
+
+box-shadow:
+0 8px 0 #1e3a8a, /* Dark Blue Shadow */
+0 12px 25px #2563eb55;
+
+margin-bottom:15px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+.zia-logo-img{
+width:280px;
+height:auto;
+display:block;
+filter:drop-shadow(0 2px 8px rgba(251,191,36,0.5));
+}
+
+.zia-tagline{
+
+background:#0f172ad9;
+border:1px solid var(--zt-gold);
+
+border-radius:40px;
+padding:8px 25px;
+
+font-weight:600;
+color:#fde68a;
+
+text-transform:uppercase;
+font-size:15px;
+letter-spacing:1.5px;
+
+box-shadow:0 0 10px var(--zt-gold);
+
+}
+
+.date-ribbon{
+
+font-size:18px;
+font-weight:600;
+
+background:#1e3a8acc; /* Dark Blue */
+padding:8px 22px;
+
+border-radius:50px;
+border:1px solid var(--zt-gold);
+
+color:#fde68a;
+
+margin:18px 0 5px;
+
+}
+
+.syair-title{
+
+font-family:'Oswald',sans-serif;
+font-weight:600;
+font-size:28px;
+
+background:linear-gradient(135deg,#fbbf24,#fde68a);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+color:transparent;
+
+text-transform:uppercase;
+letter-spacing:2px;
+margin-bottom:10px;
+
+}
+
+/* GRID */
+
+.content-grid{
+
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+
+}
+
+.compass-zone{
+
+flex:2 1 280px;
+min-width:260px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+
+}
+
+.shio-zone{
+
+flex:1 1 240px;
+min-width:220px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+}
+
+/* COMPASS */
+
+.compass-card{
+
+background:#0f172a;
+border:3px solid var(--zt-gold);
+
+border-radius:35px;
+
+padding:25px 20px 20px;
+
+width:100%;
+max-width:340px;
+
+box-shadow:
+0 12px 0 #1e3a8a,
+0 20px 30px black;
+
+position:relative;
+
+}
+
+.compass-inner{
+
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.compass-img{
+
+width:270px;
+height:270px;
+object-fit:cover;
+
+border-radius:60%;
+border:5px solid #fbbf24;
+
+box-shadow:
+0 0 0 5px #1e293b,
+0 0 40px #2563eb;
+
+background:#020617;
+
+}
+
+.compass-number{
+
+position:absolute;
+
+background:#1e293b;
+border:10px solid #60a5fa;
+
+color:#bfdbfe;
+font-weight:800;
+
+font-size:30px;
+
+width:50px;
+height:50px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:50%;
+
+box-shadow:
+0 px 0 #1e3a8a,
+0 0 20px #3b82f6;
+
+font-family:'Oswald',sans-serif;
+
+}
+
+.top-num{top:-10px;left:50%;transform:translateX(-50%)}
+.bottom-num{bottom:-10px;left:50%;transform:translateX(-50%)}
+.left-num{left:-10px;top:50%;transform:translateY(-50%)}
+.right-num{right:-10px;top:50%;transform:translateY(-50%)}
+
+/* BBFS */
+
+.twin-cards{
+
+display:flex;
+gap:14px;
+width:100%;
+justify-content:center;
+flex-wrap:wrap;
+
+}
+
+.mini-gold-card{
+
+background:#1e293b;
+border:2px solid var(--zt-gold);
+
+border-radius:28px;
+padding:14px 25px;
+
+text-align:center;
+
+box-shadow:
+0 7px 0 #1e3a8a,
+0 0 20px #d97706;
+
+min-width:110px;
+
+}
+
+.mini-gold-card h3{
+
+font-size:22px;
+font-weight:700;
+
+color:#fde68a;
+text-transform:uppercase;
+
+font-family:'Oswald',sans-serif;
+
+}
+
+.mini-gold-card p{
+
+font-size:26px;
+font-weight:800;
+
+background:#0f172a;
+
+padding:6px 12px;
+border-radius:40px;
+
+border:1px solid #fbbf24;
+
+color:#fef3c7;
+
+font-family:monospace;
+letter-spacing:2px;
+
+}
+
+/* SHIO */
+
+.shio-card-new{
+
+background:linear-gradient(150deg,#1e293b,#0f172a);
+border:3px solid #fbbf24;
+
+border-radius:48px 48px 28px 28px;
+
+padding:25px 15px 20px;
+
+width:100%;
+max-width:280px;
+
+box-shadow:
+0 14px 0 #1e3a8a,
+0 0 40px #2563eb;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+}
+
+.shio-image-new{
+
+width:250px;
+height:250px;
+
+border-radius:50%;
+
+background-size:cover;
+background-position:center;
+
+border:5px solid #fbbf24;
+
+box-shadow:
+0 0 0 6px #1e40af,
+0 0 40px #fde68a;
+
+background-color:#1e293b;
+
+margin-bottom:8px;
+
+}
+
+.shio-name-new{
+
+font-size:24px;
+font-weight:700;
+
+font-family:'Oswald',sans-serif;
+
+color:#fde68a;
+
+background:#2563eb99;
+
+padding:5px 25px;
+
+border-radius:40px;
+
+border:1px solid #fbbf24;
+
+letter-spacing:1px;
+
+margin:10px 0 5px;
+
+}
+
+.shio-angka-besar{
+
+font-size:46px;
+font-weight:800;
+
+background:#0f172a;
+
+color:#fcd34d;
+
+padding:8px 30px;
+
+border-radius:60px;
+
+border:2px solid #2563eb;
+
+box-shadow:
+inset 0 -3px 0 #020617,
+0 8px 0 #1e3a8a;
+
+font-family:'Oswald',monospace;
+
+margin:12px 0 5px;
+
+}
+
+/* FOOTER */
+
+.syair-footer{
+
+background:#0f172ae0;
+
+border:2px solid #3b82f6;
+
+border-radius:50px;
+
+padding:20px 25px;
+
+margin:25px 0 15px;
+
+text-align:center;
+
+font-size:18px;
+font-weight:500;
+
+color:#e0f2fe;
+
+line-height:1.6;
+
+box-shadow:
+0 8px 0 #1e3a8a,
+inset 0 0 20px #2563eb33;
+
+font-style:italic;
+
+}
+
+/* LINK */
+
+.link-ziagold{
+
+background:#0f172a;
+
+border:2px solid #fbbf24;
+
+border-radius:40px;
+
+padding:14px 20px;
+
+font-size:22px;
+font-weight:700;
+
+font-family:'Oswald',sans-serif;
+
+color:#fde68a;
+
+text-align:center;
+
+box-shadow:
+0 0 20px #fbbf24,
+inset 0 0 10px #1e40af;
+
+margin:15px 0 10px;
+
+}
+
+.link-ziagold a{
+
+color:#fef3c7;
+text-decoration:none;
+
+}
+
+/* PASARAN */
+
+.lokasi-card{
+
+background:#0f172a;
+
+border:2px solid #fbbf24;
+
+border-radius:50px;
+
+padding:15px 20px;
+
+display:flex;
+flex-wrap:wrap;
+
+align-items:center;
+justify-content:center;
+
+gap:15px;
+
+margin-top:15px;
+
+}
+
+.lokasi-label{
+
+font-size:22px;
+font-weight:700;
+
+color:#fde68a;
+
+background:#2563eb;
+
+padding:5px 25px;
+
+border-radius:40px;
+
+border:1px solid #fbbf24;
+
+}
+
+.lokasi-value{
+
+background:#1e293b;
+
+border:2px solid #fbbf24;
+
+border-radius:60px;
+
+padding:12px 35px;
+
+font-size:26px;
+font-weight:800;
+
+color:#fde68a;
+
+letter-spacing:2px;
+
+font-family:'Oswald',sans-serif;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+.zia-logo-img{width:220px;}
+.zia-logo{padding:12px 25px;}
+.shio-angka-besar{font-size:38px}
+.lokasi-value{font-size:22px;padding:8px 20px}
+.compass-img{width:150px;height:150px}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="master-card">
+
+<div class="zia-header">
+
+<div class="zia-logo">
+<img src="https://z-cdn-media.chatglm.cn/files/e31934b2-b6a3-408e-8e5a-eeb025948874.png?auth_key=1873386401-967a4f1ceebf4aea800ed1f3d1c7f199-0-c458b72403dac84c33b3f677923e74b5" alt="ZiaTogel" class="zia-logo-img">
+</div>
+
+<div class="zia-tagline">
+⭐ TERPERCAYA · KEMENANGAN BERAPAPUN DIBAYAR ⭐
+</div>
+
+<div class="date-ribbon" id="currentDate"></div>
+
+<div class="syair-title">
+⚡ SYAIR ANGKA · SHIO · BBFS ⚡
+</div>
+
+</div>
+
+<div class="content-grid">
+
+<div class="compass-zone">
+
+<div class="compass-card">
+
+<div class="compass-inner">
+
+<img class="compass-img" src="https://i.postimg.cc/J02cS7xF/POSTINGAN-KEMENANGAN-35.png">
+
+<span class="compass-number top-num" id="numTop">3</span>
+<span class="compass-number bottom-num" id="numBottom">8</span>
+<span class="compass-number left-num" id="numLeft">1</span>
+<span class="compass-number right-num" id="numRight">6</span>
+
+</div>
+</div>
+
+<div class="twin-cards">
+
+<div class="mini-gold-card">
+<h3>BBFS</h3>
+<p id="bbfsNumbers">4581290</p>
+</div>
+
+<div class="mini-gold-card">
+<h3>BEBAS</h3>
+<p id="bebasNumbers">3/7</p>
+</div>
+
+</div>
+</div>
+
+<div class="shio-zone">
+
+<div class="shio-card-new" id="shioCard">
+
+<div class="shio-image-new" id="shioImage"></div>
+
+<div class="shio-name-new" id="shioName">
+SHIO MACAN
+</div>
+
+<div class="shio-angka-besar" id="shioAngkaTengah">
+12
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="syair-footer" id="footer"></div>
+
+<div class="link-ziagold">
+🌐 <a href="https://heylink.me/ziatgl8899/" target="_blank">
+https://heylink.me/ziatgl8899/
+</a> 🌐
+</div>
+
+<div class="lokasi-card">
+
+<span class="lokasi-label">🏆 PASARAN</span>
+
+<span class="lokasi-value" id="locationsList">
+HONGKONG
+</span>
+
+</div>
+
+</div>
+
+<script>
+
+/* TANGGAL */
+
+function updateDate(){
+
+const today=new Date();
+
+const opt={
+weekday:'long',
+day:'numeric',
+month:'long',
+year:'numeric'
+};
+
+document.getElementById("currentDate").innerText=
+today.toLocaleDateString("id-ID",opt);
+
+}
+
+/* SHIO DIPERBAIKI SESUAI PERMINTAAN: URUTAN LENGKAP 12 SHIO DENGAN GAMBAR STABIL */
+const shioNew = [
+  { name: 'SHIO ULAR', img: 'https://i.imgur.com/uw4Cqvi.jpeg', angka: ["02","14","26","38","50","62","74","86","98"] },
+  { name: 'SHIO NAGA', img: 'https://i.imgur.com/12vRc5o.jpeg', angka: ["03","15","27","39","51","63","75","87","99"] },
+  { name: 'SHIO KELINCI', img: 'https://i.imgur.com/5EcsAbw.jpeg', angka: ["04","16","28","40","52","64","76","88","00"] },
+  { name: 'SHIO HARIMAU', img: 'https://i.imgur.com/JIq8wn3.jpeg', angka: ["05","17","29","41","53","65","77","89"] },
+  { name: 'SHIO KERBAU', img: 'https://i.imgur.com/yeV2xa7.png', angka: ["06","18","30","42","54","66","78","90"] },
+  { name: 'SHIO TIKUS', img: 'https://i.postimg.cc/VLLDjhRh/572ef90cf873cf0bae134fb10b9e9ce6-Photoroom.png', angka: ["07","19","31","43","55","67","79","91"] },
+  { name: 'SHIO BABI', img: 'https://i.postimg.cc/0Q0bncnq/988651d0fb546b5ed57fa5813fce79de-Photoroom.png', angka: ["08","20","32","44","56","68","80","92"] },
+  { name: 'SHIO ANJING', img: 'https://i.postimg.cc/DZ6wLmfK/26edd62a40024a37605788aa04330308-Photoroom.png', angka: ["09","21","33","45","57","69","81","93"] },
+  { name: 'SHIO AYAM', img: 'https://i.imgur.com/fnD264N.jpeg', angka: ["10","22","34","46","58","70","82","94"] },
+  { name: 'SHIO MONYET', img: 'https://i.postimg.cc/vmHYMbLK/c2364d161855434c28e5015e412ac631-Photoroom.png', angka: ["11","23","35","47","59","71","83","95"] },
+  { name: 'SHIO KAMBING', img: 'https://i.postimg.cc/tJhQWMNW/25cba09984349edc203468f9d062bb77-Photoroom.png', angka: ["12","24","36","48","60","72","84","96"] },
+  { name: 'SHIO KUDA', img: 'https://i.imgur.com/en1P0oj.jpeg', angka: ["01","13","25","37","49","61","73","85","97"] }
+];
+
+let currentShio=null;
+let shioIdx=0;
+
+function pickRandomShio(){
+
+const randomIndex=
+Math.floor(Math.random()*shioNew.length);
+
+currentShio=shioNew[randomIndex];
+
+document.getElementById("shioName").innerText=currentShio.name;
+
+document.getElementById("shioImage").style.backgroundImage=
+`url('${currentShio.img}')`;
+
+document.getElementById("shioAngkaTengah").innerText=
+currentShio.angka[0];
+
+}
+
+function rotateShioNumber(){
+
+if(!currentShio)return;
+
+shioIdx=(shioIdx+1)%currentShio.angka.length;
+
+document.getElementById("shioAngkaTengah").innerText=
+currentShio.angka[shioIdx];
+
+}
+
+/* RANDOM */
+
+function randomCompass(){
+
+document.getElementById("numTop").innerText=Math.floor(Math.random()*10);
+document.getElementById("numBottom").innerText=Math.floor(Math.random()*10);
+document.getElementById("numLeft").innerText=Math.floor(Math.random()*10);
+document.getElementById("numRight").innerText=Math.floor(Math.random()*10);
+
+}
+
+function randomBBFS(){
+
+let bbfs="";
+
+for(let i=0;i<7;i++){
+
+bbfs+=Math.floor(Math.random()*10);
+
+}
+
+document.getElementById("bbfsNumbers").innerText=bbfs;
+
+}
+
+function randomBebas(){
+
+const a=Math.floor(Math.random()*10);
+const b=Math.floor(Math.random()*10);
+
+document.getElementById("bebasNumbers").innerText=`${a}/${b}`;
+
+}
+
+const pasaranList=[
+'HONGKONG',
+'SYDNEY',
+'SINGAPORE',
+'TOTOMACAU',
+'JAKARTA 1400',
+'JAKARTA 2330',
+'BANGKOK',
+'HUAHIN1630',
+'TOTOMALI2330',
+'TOTOMALI1530',
+'TOTOMALI2030',
+'KINGKONG SORE',
+'KINGKONG MALAM',
+'NEVADA',
+'CALIFORNIA',
+'CAROLINA DAY',
+'CAROLINA EVE',
+'FLORIDA MID',
+'FLORIDA EVE',
+'HOKIDRAW',
+'CAROLINA EVE',
+'POIPET15',
+'POIPET19',
+'POIPET22',
+'POIPET12',
+];
+
+function randomPasaran(){
+
+const idx=Math.floor(Math.random()*pasaranList.length);
+
+document.getElementById("locationsList").innerText=
+pasaranList[idx];
+
+}
+
+/* SYAIR PANTAUN - Sesuai permintaan: kumpulan pantun indah */
+const syairPool = [
+
+"Langit redup, tapi keberuntungan tetap menyala.",
+"Malam sunyi, tapi rezeki datang tanpa diduga.",
+"Bintang redup di balik awan, angka kemenangan tetap bersinar.",
+"Angin malam berbisik pelan, keberuntungan datang perlahan.",
+"Lampion merah bergoyang pelan, kemenangan datang tanpa direncanakan.",
+"Hujan turun membasahi bumi, angka hoki muncul hari ini.",
+"Ombak tenang di lautan luas, keberuntungan datang tanpa batas.",
+"Burung terbang di langit biru, kemenangan datang untukmu.",
+"Cahaya bulan menyinari malam, rezeki besar datang mendalam.",
+"Embun pagi jatuh ke bumi, angka hoki menghampiri hari ini.",
+"Langit malam penuh bintang, kemenangan datang tanpa halang.",
+"Angin sepoi membawa harapan, rezeki besar datang perlahan.",
+"Bunga mekar di pagi hari, angka kemenangan menghampiri diri.",
+"Mentari terbit membawa terang, kemenangan datang tak terhalang.",
+"Sungai mengalir menuju laut, keberuntungan datang tanpa takut.",
+"Daun gugur tertiup angin, rezeki besar datang makin sering.",
+"Cahaya senja di ufuk barat, kemenangan datang tanpa syarat.",
+"Bintang jatuh di langit malam, angka hoki datang mendalam.",
+"Kabut tipis menutupi pagi, kemenangan datang hari ini.",
+"Pelangi muncul setelah hujan, keberuntungan datang berlipatan.",
+"Laut tenang tanpa badai, kemenangan datang tanpa ragu lagi.",
+"Angin malam membawa pesan, angka hoki datang perlahan.",
+"Cahaya lilin di malam sunyi, rezeki besar datang hari ini.",
+"Ombak kecil menyentuh pantai, kemenangan datang tak terhenti lagi.",
+"Hujan reda langit cerah, angka kemenangan semakin berkah.",
+"Mentari pagi menyapa dunia, keberuntungan datang luar biasa.",
+"Angin pagi membawa damai, kemenangan datang silih berganti.",
+"Bulan purnama bersinar terang, angka hoki datang tanpa halang.",
+"Bintang kecil di langit tinggi, kemenangan datang menghampiri.",
+"Malam gelap tak selamanya, rezeki besar pasti tiba waktunya."
+
+
+];
+
+function randomFooter(){
+
+const idx=Math.floor(Math.random()*syairPool.length);
+
+document.getElementById("footer").innerText=
+syairPool[idx];
+
+}
+
+/* INIT */
+
+updateDate();
+pickRandomShio();
+randomCompass();
+randomBBFS();
+randomBebas();
+randomPasaran();
+randomFooter();
+
+setInterval(rotateShioNumber,1000);
+setInterval(randomCompass,1200);
+setInterval(randomBBFS,1800);
+setInterval(randomBebas,2000);
+setInterval(randomPasaran,5000);
+setInterval(randomFooter,8000);
+
+</script>
+
+</body>
+</html>
